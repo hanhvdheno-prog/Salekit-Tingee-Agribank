@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tổng quan – SaleKit TingeeBox | Agribank x HENO</title>
+<style>
+/* =========================================================
+   SaleKit TingeeBox – Agribank x HENO
+   Bảng màu thương hiệu: Agribank (đỏ mận) + HENO (đỏ) + Tingee (vàng)
+   ========================================================= */
+
+:root {
+  --primary: #AF0B35;        /* Đỏ mận Agribank - màu chủ đạo */
+  --primary-dark: #7E0826;   /* Đỏ mận đậm - sidebar / header */
+  --accent: #E12A41;         /* Đỏ HENO - CTA, nhấn */
+  --accent-light: #ff5a6e;
+  --success: #00422B;        /* Xanh lá Agribank - trạng thái */
+  --success-light: #e6f0ec;
+  --gold: #F2B705;           /* Vàng Tingee - highlight, badge ưu đãi */
+  --gold-dark: #c99300;
+  --bg: #FFFFFF;
+  --bg-secondary: #F4F4F4;
+  --text: #333333;
+  --text-light: #6b6b6b;
+  --border: #e6e1e2;
+
+  --sidebar-width: 280px;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 4px 16px rgba(175, 11, 53, 0.08);
+  --shadow-md: 0 8px 28px rgba(175, 11, 53, 0.12);
+  --transition: all 0.2s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Segoe UI", "Inter", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg-secondary);
+  line-height: 1.65;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+ul, ol { padding-left: 1.4em; }
+li { margin-bottom: 0.4em; }
+
+/* =========================================================
+   LAYOUT
+   ========================================================= */
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  background: linear-gradient(180deg, var(--primary-dark) 0%, var(--primary) 100%);
+  color: #fff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 22px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+.sidebar-brand img {
+  height: 34px;
+  width: auto;
+  border-radius: 6px;
+  background: #fff;
+  padding: 3px;
+}
+
+.sidebar-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.sidebar-brand-text strong {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-brand-text span {
+  font-size: 11.5px;
+  color: rgba(255,255,255,0.65);
+  letter-spacing: 0.5px;
+}
+
+.sidebar-nav {
+  padding: 14px 12px 30px;
+  flex: 1;
+}
+
+.nav-group {
+  margin-bottom: 6px;
+}
+
+.nav-group-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: rgba(255,255,255,0.5);
+  padding: 16px 12px 6px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  color: rgba(255,255,255,0.85);
+  font-size: 14px;
+  font-weight: 500;
+  transition: var(--transition);
+  margin-bottom: 2px;
+}
+
+.nav-link .ic {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.nav-link:hover {
+  background: rgba(255,255,255,0.08);
+  text-decoration: none;
+  color: #fff;
+}
+
+.nav-link.active {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.nav-sub {
+  padding-left: 14px;
+  border-left: 1px solid rgba(255,255,255,0.12);
+  margin-left: 22px;
+}
+
+.nav-sub .nav-link {
+  font-size: 13.5px;
+  padding: 8px 12px;
+}
+
+.sidebar-footer {
+  padding: 16px 22px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+/* ---------- Main content ---------- */
+.main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  min-width: 0;
+}
+
+.topbar {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--primary);
+  color: #fff;
+  padding: 14px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 90;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.topbar-brand img {
+  height: 28px;
+  background: #fff;
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.menu-toggle {
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.content {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 48px 80px;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  border-radius: var(--radius);
+  color: #fff;
+  padding: 48px 44px;
+  margin-bottom: 36px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(242,183,5,0.25) 0%, transparent 70%);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 14px;
+  max-width: 700px;
+}
+
+.hero p {
+  font-size: 16px;
+  color: rgba(255,255,255,0.88);
+  max-width: 640px;
+  margin-bottom: 0;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   STAT CARDS
+   ========================================================= */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.stat-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: left;
+}
+
+.stat-card .stat-value {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.stat-card .stat-label {
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+/* =========================================================
+   SECTION / CARDS
+   ========================================================= */
+
+.section {
+  margin-bottom: 40px;
+}
+
+.section-title {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-subtitle {
+  color: var(--text-light);
+  font-size: 14.5px;
+  margin-bottom: 20px;
+  max-width: 760px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.card-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.card-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+.card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  transition: var(--transition);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  border-color: rgba(225,42,65,0.25);
+}
+
+.card .card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--success-light);
+  color: var(--success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.card.accent .card-icon {
+  background: rgba(225,42,65,0.1);
+  color: var(--accent);
+}
+
+.card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.card p {
+  font-size: 14px;
+  color: var(--text-light);
+  margin-bottom: 0;
+}
+
+/* =========================================================
+   CONTENT BLOCKS (prose pages)
+   ========================================================= */
+
+.page-header {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-header .eyebrow {
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.page-header h1 {
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--primary-dark);
+}
+
+.page-header p.lead {
+  margin-top: 10px;
+  font-size: 15.5px;
+  color: var(--text-light);
+  max-width: 760px;
+}
+
+.prose h2 {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin: 32px 0 14px;
+}
+
+.prose h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 22px 0 10px;
+}
+
+.prose p { margin-bottom: 14px; }
+
+.prose strong { color: var(--primary-dark); }
+
+/* Callout / note boxes */
+.callout {
+  background: var(--bg-secondary);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  margin: 18px 0;
+  font-size: 14.5px;
+}
+
+.callout strong { color: var(--primary-dark); }
+
+.callout.success { border-left-color: var(--success); background: var(--success-light); }
+.callout.gold { border-left-color: var(--gold); background: #fdf6e0; }
+
+/* =========================================================
+   TABLES
+   ========================================================= */
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 18px 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg);
+  font-size: 14.5px;
+}
+
+thead th {
+  background: var(--primary);
+  color: #fff;
+  text-align: left;
+  padding: 12px 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody tr:last-child td { border-bottom: none; }
+
+tbody tr:nth-child(even) { background: var(--bg-secondary); }
+
+td .tag-gold {
+  display: inline-block;
+  background: var(--gold);
+  color: #5a3d00;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+}
+
+/* =========================================================
+   STEP GUIDES
+   ========================================================= */
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin: 24px 0;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.step-number {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.step-body h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.step-body p { color: var(--text-light); font-size: 14.5px; margin-bottom: 10px; }
+
+.step-image {
+  margin: 10px auto 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  max-width: 480px;
+  box-shadow: var(--shadow);
+}
+
+/* Gallery of product images, centered and stacked */
+.device-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin: 20px 0;
+}
+
+.device-gallery .step-image {
+  width: 100%;
+  max-width: 420px;
+  margin: 0;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 14.5px;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn:hover { text-decoration: none; }
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(225,42,65,0.35);
+}
+
+.btn-primary:hover { background: #c91f35; }
+
+.btn-outline {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.4);
+}
+
+.btn-outline:hover { background: rgba(255,255,255,0.18); }
+
+.btn-light {
+  background: #fff;
+  color: var(--primary);
+  border: 1px solid var(--border);
+}
+
+.btn-light:hover { background: var(--bg-secondary); }
+
+/* =========================================================
+   FAQ ACCORDION
+   ========================================================= */
+
+.faq-category {
+  margin-bottom: 8px;
+}
+
+.faq-category-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+  margin: 28px 0 12px;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.faq-question .faq-icon {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 800;
+  transition: var(--transition);
+}
+
+.faq-item.open .faq-icon {
+  background: var(--accent);
+  color: #fff;
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.25s ease;
+}
+
+.faq-answer-inner {
+  padding: 0 18px 18px;
+  font-size: 14.5px;
+  color: var(--text-light);
+}
+
+.faq-item.open .faq-answer {
+  max-height: 600px;
+}
+
+/* =========================================================
+   COLOR SWATCHES (brand page)
+   ========================================================= */
+
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin: 20px 0 30px;
+}
+
+.swatch {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.swatch-color {
+  height: 90px;
+}
+
+.swatch-info {
+  padding: 14px 16px;
+}
+
+.swatch-info .name {
+  font-weight: 700;
+  font-size: 14.5px;
+  margin-bottom: 2px;
+}
+
+.swatch-info .hex {
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 13px;
+  color: var(--text-light);
+}
+
+.swatch-info .usage {
+  font-size: 13px;
+  color: var(--text-light);
+  margin-top: 6px;
+}
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.contact-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+
+.contact-card .card-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  background: var(--success-light);
+  color: var(--success);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  margin-bottom: 14px;
+}
+
+.contact-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+.contact-card p { font-size: 14px; color: var(--text-light); margin-bottom: 12px; }
+
+.keypad-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.keypad-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+.keypad-option .key {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   FOOTER (page bottom nav)
+   ========================================================= */
+
+.page-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  gap: 16px;
+}
+
+.page-nav a {
+  flex: 1;
+  max-width: 320px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  background: var(--bg);
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.page-nav a:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+  box-shadow: var(--shadow);
+}
+
+.page-nav .dir {
+  display: block;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+
+.page-nav .next { text-align: right; margin-left: auto; }
+
+.page-nav .title {
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* =========================================================
+   BADGES
+   ========================================================= */
+
+.badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.badge.gold { background: #fdf1c7; color: var(--gold-dark); }
+.badge.accent { background: rgba(225,42,65,0.1); color: var(--accent); }
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .card-grid.cols-4 { grid-template-columns: repeat(2, 1fr); }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 860px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    box-shadow: 4px 0 24px rgba(0,0,0,0.2);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  .topbar { display: flex; }
+  .content { padding: 28px 20px 60px; }
+  .hero { padding: 32px 24px; }
+  .hero h1 { font-size: 26px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .card-grid, .card-grid.cols-2, .card-grid.cols-3, .card-grid.cols-4,
+  .swatch-grid { grid-template-columns: 1fr; }
+  .step { grid-template-columns: 1fr; }
+  .step-number { margin-bottom: 4px; }
+  .page-nav { flex-direction: column; }
+  .page-nav .next { text-align: left; }
+  .overlay { display: block; }
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 95;
+}
+
+.overlay.show { display: block; }
+
+/* SPA page sections */
+.page-section { display: none; }
+.page-section.active { display: block; }
+
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <img src="assets/logo-agribank.png" alt="Agribank">
+    <div class="sidebar-brand-text">
+      <strong>TingeeBox SaleKit</strong>
+      <span>Agribank × HENO</span>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-group">
+      <div class="nav-group-title">Tổng quan</div>
+      <a href="#index" class="nav-link active" data-page="index"><span class="ic">🏠</span> Giới thiệu</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">Sản phẩm</div>
+      <a href="#san-pham" class="nav-link" data-page="san-pham"><span class="ic">📱</span> Giới thiệu sản phẩm</a>
+      <a href="#chi-phi" class="nav-link" data-page="chi-phi"><span class="ic">💰</span> Chi phí dịch vụ</a>
+      <a href="#dat-hang" class="nav-link" data-page="dat-hang"><span class="ic">🛒</span> Đặt hàng &amp; Tra cứu</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">Hướng dẫn kết nối loa</div>
+      <div class="nav-sub">
+        <a href="#ket-noi-wifi" class="nav-link" data-page="ket-noi-wifi"><span class="ic">📶</span> Kết nối Wifi</a>
+        <a href="#ket-noi-sim4g" class="nav-link" data-page="ket-noi-sim4g"><span class="ic">📡</span> Kết nối Sim 4G</a>
+      </div>
+      <div class="nav-sub">
+        <a href="#lien-ket-app" class="nav-link" data-page="lien-ket-app"><span class="ic">🔗</span> Qua App Tingee Merchant</a>
+        <a href="#lien-ket-miniapp" class="nav-link" data-page="lien-ket-miniapp"><span class="ic">🔗</span> Qua Mini App Zalo</a>
+        <a href="#lien-ket-finone" class="nav-link" data-page="lien-ket-finone"><span class="ic">🔗</span> Qua App FinOne</a>
+      </div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-group-title">Hỗ trợ</div>
+      <a href="#faq" class="nav-link" data-page="faq"><span class="ic">❓</span> Câu hỏi thường gặp</a>
+      <a href="#lien-he" class="nav-link" data-page="lien-he"><span class="ic">📞</span> Liên hệ hỗ trợ</a>
+    </div>
+  </nav>
+  <div class="sidebar-footer">© 2025 Agribank × HENO – TingeeBox</div>
+</aside>
+
+  <div class="overlay"></div>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="topbar-brand">
+        <img src="assets/logo-agribank.png" alt="Agribank"> TingeeBox SaleKit
+      </div>
+      <button class="menu-toggle" aria-label="Mở menu">☰</button>
+    </div>
+
+    <div class="content">
+
+<section class="page-section active" id="page-index" data-page="index">
+      <section class="hero">
+        <span class="hero-badge">⚡ SaleKit &amp; Tài liệu đào tạo 2025</span>
+        <h1>Loa TingeeBox — Thiết bị thông báo biến động số dư cho điểm bán</h1>
+        <p>Loa TingeeBox là thiết bị IoT đọc thông báo biến động số dư, liên kết trực tiếp với tài khoản
+        <strong>Agribank</strong> của khách hàng. Mỗi khi có tiền chuyển vào, loa đọc thông báo ngay –
+        không phụ thuộc việc điện thoại của chủ cửa hàng có ở đó hay không, miễn loa có kết nối mạng
+        (Wifi hoặc Sim 4G).</p>
+        <div class="hero-actions">
+          <a href="#ket-noi-wifi" class="btn btn-primary">Xem hướng dẫn kết nối</a>
+          <a href="#dat-hang" class="btn btn-outline">Đặt hàng ngay</a>
+        </div>
+      </section>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">0đ</div>
+          <div class="stat-label">Phí dịch vụ năm đầu tiên</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">99.000đ</div>
+          <div class="stat-label">Phí dịch vụ / năm từ năm 2</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">1 năm</div>
+          <div class="stat-label">Bảo hành thiết bị (6 tháng pin)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">Không giới hạn</div>
+          <div class="stat-label">Số tài khoản Agribank liên kết / loa</div>
+        </div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title">📚 Nội dung tài liệu</h2>
+        <p class="section-subtitle">Toàn bộ tài liệu giới thiệu sản phẩm, chi phí, đặt hàng và hướng dẫn kết nối – liên kết loa TingeeBox dành cho đội ngũ kinh doanh và khách hàng Agribank.</p>
+        <div class="card-grid cols-4">
+          <a class="card" href="#san-pham" style="text-decoration:none;color:inherit;">
+            <div class="card-icon">📱</div>
+            <h3>Giới thiệu sản phẩm</h3>
+            <p>Tổng quan Loa TingeeBox, đặc điểm chính và kênh hỗ trợ.</p>
+          </a>
+          <a class="card" href="#chi-phi" style="text-decoration:none;color:inherit;">
+            <div class="card-icon">💰</div>
+            <h3>Chi phí dịch vụ</h3>
+            <p>Phí dịch vụ hàng năm, gói Sim 4G và gói vĩnh viễn.</p>
+          </a>
+          <a class="card" href="#dat-hang" style="text-decoration:none;color:inherit;">
+            <div class="card-icon">🛒</div>
+            <h3>Đặt hàng &amp; Tra cứu</h3>
+            <p>Form đặt hàng và liên kết tra cứu trạng thái đơn.</p>
+          </a>
+          <a class="card" href="#ket-noi-wifi" style="text-decoration:none;color:inherit;">
+            <div class="card-icon">📶</div>
+            <h3>Kết nối Wifi</h3>
+            <p>Hướng dẫn kết nối loa với mạng Wifi.</p>
+          </a>
+          <a class="card" href="#ket-noi-sim4g" style="text-decoration:none;color:inherit;">
+            <div class="card-icon">📡</div>
+            <h3>Kết nối Sim 4G</h3>
+            <p>Hướng dẫn lắp Sim 4G và kết nối mạng di động.</p>
+          </a>
+          <a class="card" href="#lien-ket-app" style="text-decoration:none;color:inherit;">
+            <div class="card-icon">🔗</div>
+            <h3>Liên kết qua App Tingee Merchant</h3>
+            <p>Liên kết loa với tài khoản Agribank qua app Tingee Merchant.</p>
+          </a>
+          <a class="card" href="#faq" style="text-decoration:none;color:inherit;">
+            <div class="card-icon">❓</div>
+            <h3>Câu hỏi thường gặp</h3>
+            <p>Giải đáp các thắc mắc phổ biến về TingeeBox.</p>
+          </a>
+          <a class="card" href="#lien-he" style="text-decoration:none;color:inherit;">
+            <div class="card-icon">📞</div>
+            <h3>Liên hệ hỗ trợ</h3>
+            <p>Hotline, Zalo OA và fanpage hỗ trợ.</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">✨ Đặc điểm chính</h2>
+        <div class="card-grid cols-3">
+          <div class="card accent">
+            <div class="card-icon">🏦</div>
+            <h3>Liên kết trực tiếp Agribank</h3>
+            <p>Không giới hạn số lượng tài khoản Agribank liên kết trên 1 loa.</p>
+          </div>
+          <div class="card accent">
+            <div class="card-icon">🔊</div>
+            <h3>1 tài khoản – nhiều loa</h3>
+            <p>Mỗi loa khi liên kết sẽ tạo 1 mã quét riêng để tách bạch thông báo.</p>
+          </div>
+          <div class="card accent">
+            <div class="card-icon">🌐</div>
+            <h3>2 phương thức kết nối</h3>
+            <p>Hỗ trợ kết nối mạng qua Wifi hoặc Sim 4G, linh hoạt theo điểm bán.</p>
+          </div>
+          <div class="card accent">
+            <div class="card-icon">🛡️</div>
+            <h3>Bảo hành rõ ràng</h3>
+            <p>Bảo hành 1 năm đối với thiết bị, 6 tháng đối với pin (lỗi nhà sản xuất).</p>
+          </div>
+          <div class="card accent">
+            <div class="card-icon">🔔</div>
+            <h3>Chuyên biệt cho thông báo</h3>
+            <p>Thiết bị chỉ dùng để thông báo giao dịch, không hỗ trợ nghe nhạc.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">🤝 Kênh hỗ trợ</h2>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="card-icon">💬</div>
+            <h3>Zalo OA TINGEE by HENO</h3>
+            <p>Hỗ trợ trực tuyến nhanh chóng qua Zalo Official Account.</p>
+            <a class="btn btn-light" href="https://zalo.me/tingee" target="_blank" rel="noopener">zalo.me/tingee</a>
+          </div>
+          <div class="contact-card">
+            <div class="card-icon">☎️</div>
+            <h3>Hotline 1900 255 567</h3>
+            <p>Tổng đài hỗ trợ – chọn phím tương ứng với nhu cầu:</p>
+            <div class="keypad-options">
+              <div class="keypad-option"><span class="key">1</span> Hỗ trợ Loa phát thông báo TingeeBox</div>
+              <div class="keypad-option"><span class="key">2</span> Hỗ trợ phần mềm Tingee Merchant</div>
+              <div class="keypad-option"><span class="key">3</span> Hỗ trợ phần mềm quản lý bán hàng Finone</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="page-nav">
+        <span></span>
+        <a class="next" href="#san-pham">
+          <span class="dir">Tiếp theo</span>
+          <span class="title">Giới thiệu sản phẩm →</span>
+        </a>
+      </div>
+</section>
+
+<section class="page-section" id="page-san-pham" data-page="san-pham">
+
+      <div class="page-header">
+        <div class="eyebrow">Sản phẩm</div>
+        <h1>Giới thiệu sản phẩm</h1>
+        <p class="lead">Loa TingeeBox – thiết bị thông báo biến động số dư (IoT), liên kết trực tiếp với tài khoản Agribank của khách hàng.</p>
+      </div>
+
+      <div class="prose">
+        <h2>Loa TingeeBox</h2>
+        <p><strong>Loa TingeeBox</strong> là thiết bị loa thông báo biến động số dư (thiết bị IoT), liên kết trực tiếp với tài khoản <strong>Agribank</strong> của khách hàng. Mỗi khi có tiền chuyển vào tài khoản, loa sẽ đọc thông báo ngay – không phụ thuộc việc điện thoại của chủ cửa hàng có ở đó hay không, miễn loa có kết nối mạng (Wifi hoặc Sim 4G).</p>
+
+        <h2>Đặc điểm chính</h2>
+        <div class="card-grid cols-2">
+          <div class="card accent">
+            <div class="card-icon">🏦</div>
+            <h3>Liên kết Agribank không giới hạn</h3>
+            <p>Liên kết trực tiếp với tài khoản Agribank, không giới hạn số lượng tài khoản liên kết trên 1 loa.</p>
+          </div>
+          <div class="card accent">
+            <div class="card-icon">🔊</div>
+            <h3>1 tài khoản – nhiều loa</h3>
+            <p>Một tài khoản Agribank có thể liên kết với nhiều loa – mỗi loa khi liên kết sẽ tạo 1 mã quét riêng để tách bạch thông báo.</p>
+          </div>
+          <div class="card accent">
+            <div class="card-icon">🌐</div>
+            <h3>2 phương thức kết nối</h3>
+            <p>Hỗ trợ 2 phương thức kết nối mạng: <strong>Wifi</strong> hoặc <strong>Sim 4G</strong>.</p>
+          </div>
+          <div class="card accent">
+            <div class="card-icon">🛡️</div>
+            <h3>Chính sách bảo hành</h3>
+            <p>Bảo hành 1 năm đối với thiết bị, 6 tháng đối với pin (do lỗi nhà sản xuất).</p>
+          </div>
+          <div class="card accent">
+            <div class="card-icon">🔔</div>
+            <h3>Chuyên biệt cho thông báo</h3>
+            <p>Thiết bị chỉ dùng để thông báo giao dịch, không hỗ trợ nghe nhạc.</p>
+          </div>
+        </div>
+
+        <h2>Các dòng thiết bị</h2>
+        <div class="device-gallery">
+          <div class="step-image"><img src="assets/tingee-3vn.png" alt="Loa Tingee 3VN"></div>
+          <div class="step-image"><img src="assets/tingee-3pro.png" alt="Loa Tingee 3PRO"></div>
+          <div class="step-image"><img src="assets/tingee-6pro.png" alt="Loa Tingee 6PRO"></div>
+        </div>
+
+        <h2>Kênh hỗ trợ</h2>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="card-icon">💬</div>
+            <h3>Zalo OA TINGEE by HENO</h3>
+            <p>Hỗ trợ trực tuyến nhanh chóng qua Zalo Official Account.</p>
+            <a class="btn btn-light" href="https://zalo.me/tingee" target="_blank" rel="noopener">zalo.me/tingee</a>
+          </div>
+          <div class="contact-card">
+            <div class="card-icon">☎️</div>
+            <h3>Hotline 1900 255 567</h3>
+            <p>Tổng đài hỗ trợ – chọn phím tương ứng với nhu cầu:</p>
+            <div class="keypad-options">
+              <div class="keypad-option"><span class="key">1</span> Hỗ trợ Loa phát thông báo TingeeBox</div>
+              <div class="keypad-option"><span class="key">2</span> Hỗ trợ phần mềm Tingee Merchant</div>
+              <div class="keypad-option"><span class="key">3</span> Hỗ trợ phần mềm quản lý bán hàng Finone</div>
+            </div>
+            <div class="callout gold" style="margin-top:12px;">
+              <strong>Cần bổ sung:</strong> phím bấm để gặp trực tiếp tổng đài viên hỗ trợ chung (tài liệu gốc chưa ghi rõ phím bấm).
+            </div>
+          </div>
+        </div>
+      </div>
+
+  <div class="page-nav">
+    <a class="prev" href="#index"><span class="dir">Quay lại</span><span class="title">← Giới thiệu</span></a>
+    <a class="next" href="#chi-phi"><span class="dir">Tiếp theo</span><span class="title">Chi phí dịch vụ →</span></a>
+  </div>
+</section>
+
+<section class="page-section" id="page-chi-phi" data-page="chi-phi">
+
+      <div class="page-header">
+        <div class="eyebrow">Sản phẩm</div>
+        <h1>Chi phí dịch vụ</h1>
+        <p class="lead">Tổng hợp các khoản phí dịch vụ hàng năm của Loa TingeeBox và tùy chọn Sim 4G.</p>
+      </div>
+
+      <div class="prose">
+        <h2>Phí dịch vụ hàng năm</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Khoản phí</th><th>Mức phí</th><th>Ghi chú</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Phí dịch vụ TingeeBox</td>
+                <td><strong>99.000 VNĐ/năm</strong></td>
+                <td><strong>Miễn phí năm đầu tiên</strong>, áp dụng từ năm thứ 2</td>
+              </tr>
+              <tr>
+                <td>Sim 4G (tùy chọn)</td>
+                <td><strong>100.000 VNĐ/năm</strong></td>
+                <td>Dành cho khách hàng không có Wifi</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout gold">
+          <strong>Gói trọn đời<span class="badge gold" style="margin-left:8px;">ưu đãi</span></strong><br>
+          Khách hàng có thể chọn gói dịch vụ trọn đời với mức phí <strong>165.000 VNĐ/loa</strong> để miễn phí dịch vụ vĩnh viễn, không cần thanh toán phí duy trì hàng năm.
+        </div>
+
+        <h2>Báo giá thiết bị</h2>
+        <div class="step-image">
+          <img src="assets/bao-gia-tingeebox.png" alt="Báo giá Loa TingeeBox - Tingee 3VN, 3PRO, 6PRO">
+        </div>
+
+        <h2>Khi nào cần dùng Sim 4G?</h2>
+        <p>Nếu khách hàng không có Wifi, có thể lắp thêm sim 4G cho thiết bị.</p>
+
+        <h3>Ưu điểm khi dùng sim 4G</h3>
+        <div class="card-grid cols-3">
+          <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Độ ổn định cao</h3>
+            <p>Kết nối mạng di động ổn định, không phụ thuộc vào đường truyền Wifi cửa hàng.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔌</div>
+            <h3>Dễ dàng kết nối</h3>
+            <p>Chỉ cần lắp sim là có thể dùng ngay, không cần cấu hình phức tạp.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">📍</div>
+            <h3>Di chuyển linh hoạt</h3>
+            <p>Có thể di chuyển loa đến vị trí khác mà không cần kết nối lại Wifi.</p>
+          </div>
+        </div>
+      </div>
+
+  <div class="page-nav">
+    <a class="prev" href="#san-pham"><span class="dir">Quay lại</span><span class="title">← Giới thiệu sản phẩm</span></a>
+    <a class="next" href="#dat-hang"><span class="dir">Tiếp theo</span><span class="title">Đặt hàng & Tra cứu →</span></a>
+  </div>
+</section>
+
+<section class="page-section" id="page-dat-hang" data-page="dat-hang">
+
+      <div class="page-header">
+        <div class="eyebrow">Sản phẩm</div>
+        <h1>Đặt hàng &amp; Tra cứu đơn hàng</h1>
+        <p class="lead">Hướng dẫn đặt hàng Loa TingeeBox và tra cứu trạng thái đơn hàng đã đặt.</p>
+      </div>
+
+      <div class="prose">
+        <h2>Hướng dẫn đặt hàng</h2>
+        <div class="card-grid cols-2">
+          <div class="card accent">
+            <div class="card-icon">📝</div>
+            <h3>Form đặt hàng</h3>
+            <p>Điền thông tin đặt hàng Loa TingeeBox qua Google Form.</p>
+            <a class="btn btn-primary" href="https://zalo.me/s/1382437999016844793/" target="_blank" rel="noopener">Mở form đặt hàng</a>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔍</div>
+            <h3>Tra cứu đơn hàng</h3>
+            <p>Kiểm tra trạng thái đơn hàng đã đặt tại Google Drive.</p>
+            <a class="btn btn-light" href="https://drive.google.com/file/d/1kOiVcw36_8Wpy21Rse9qjFgC8Hh4eoe3/view?usp=drive_link" target="_blank" rel="noopener">Tra cứu đơn hàng</a>
+          </div>
+        </div>
+
+        <div class="callout gold">
+          <strong>Cần bổ sung:</strong> liên kết cộng đồng hỗ trợ kênh bán và thông tin thanh toán – hai mục này chưa có trong tài liệu gốc, cần điền trước khi gửi cho Agribank.
+        </div>
+      </div>
+
+  <div class="page-nav">
+    <a class="prev" href="#chi-phi"><span class="dir">Quay lại</span><span class="title">← Chi phí dịch vụ</span></a>
+    <a class="next" href="#ket-noi-wifi"><span class="dir">Tiếp theo</span><span class="title">Kết nối Wifi →</span></a>
+  </div>
+</section>
+
+<section class="page-section" id="page-ket-noi-wifi" data-page="ket-noi-wifi">
+
+      <div class="page-header">
+        <div class="eyebrow">Hướng dẫn kết nối loa</div>
+        <h1>Kết nối Wifi</h1>
+        <p class="lead">Có thể dùng điện thoại bất kỳ (không nhất thiết là điện thoại của khách hàng) để thực hiện kết nối Wifi cho loa.</p>
+      </div>
+
+      <div class="prose">
+        <div class="step-image">
+          <img src="assets/ket-noi-wifi.png" alt="Kết nối Wifi cho loa thông báo">
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-body"><p>Nhấn giữ <strong>nút nguồn</strong> để bật nguồn.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-body"><p>Nhấn giữ nút <strong>"+"</strong> đến khi máy đọc "Chuyển sang mạng Wifi".</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-body"><p>Nhấn giữ nút <strong>Đọc lại</strong> đến khi máy đọc "Chế độ chia sẻ mạng lân cận".</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-body"><p>Kết nối Wifi <strong>"Tingee Box"</strong> trên điện thoại cá nhân.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">5</div>
+            <div class="step-body"><p>Đợi trong giây lát, danh sách wifi sẽ hiện lên. Chọn Wifi nhà khách hàng và điền mật khẩu.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">6</div>
+            <div class="step-body"><p>Chờ đến khi loa đọc <strong>"Kết nối wifi thành công"</strong> là có thể sử dụng.</p></div>
+          </div>
+        </div>
+      </div>
+
+  <div class="page-nav">
+    <a class="prev" href="#dat-hang"><span class="dir">Quay lại</span><span class="title">← Đặt hàng & Tra cứu</span></a>
+    <a class="next" href="#ket-noi-sim4g"><span class="dir">Tiếp theo</span><span class="title">Kết nối Sim 4G →</span></a>
+  </div>
+</section>
+
+<section class="page-section" id="page-ket-noi-sim4g" data-page="ket-noi-sim4g">
+
+      <div class="page-header">
+        <div class="eyebrow">Hướng dẫn kết nối loa</div>
+        <h1>Kết nối Sim 4G</h1>
+        <p class="lead">Áp dụng cho trường hợp khách hàng không có Wifi, lắp sim 4G cho Loa Tingee 3PRO.</p>
+      </div>
+
+      <div class="prose">
+        <div class="step-image">
+          <img src="assets/ket-noi-sim-4g.png" alt="Hướng dẫn lắp sim 4G cho Tingee 3PRO">
+        </div>
+
+        <div class="callout">
+          <strong>Kích thước sim:</strong> sử dụng <strong>Nano SIM</strong> (12.3 x 8.8mm).
+        </div>
+
+        <h2>Cách lắp sim</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-body"><p>Nhấn giữ nút <strong>Nguồn</strong> để bật thiết bị.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-body"><p>Cắm sim 4G theo chiều được đánh dấu (dán sẵn) trên thiết bị.</p></div>
+          </div>
+        </div>
+
+        <h2>Thao tác trên loa</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-body"><p>Sau khi lắp sim thành công, giữ liền nút <strong>(+)</strong> đến khi loa đọc "Sử dụng sang mạng di động".</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-body"><p>Chờ khoảng 10 giây đến khi loa đọc <strong>"Kết nối máy chủ thành công"</strong>.</p></div>
+          </div>
+        </div>
+      </div>
+
+  <div class="page-nav">
+    <a class="prev" href="#ket-noi-wifi"><span class="dir">Quay lại</span><span class="title">← Kết nối Wifi</span></a>
+    <a class="next" href="#lien-ket-app"><span class="dir">Tiếp theo</span><span class="title">Liên kết qua App Tingee Merchant →</span></a>
+  </div>
+</section>
+
+<section class="page-section" id="page-lien-ket-app" data-page="lien-ket-app">
+
+      <div class="page-header">
+        <div class="eyebrow">Hướng dẫn kết nối loa</div>
+        <h1>Liên kết loa qua App Tingee Merchant</h1>
+        <p class="lead">Hướng dẫn liên kết Loa TingeeBox với tài khoản Agribank thông qua ứng dụng Tingee Merchant.</p>
+      </div>
+
+      <div class="prose">
+        <div class="step-image">
+          <img src="assets/lien-ket-qua-app.png" alt="Hướng dẫn liên kết qua App Tingee Merchant">
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-body"><p>Tải app <strong>Tingee Merchant</strong> trên App Store hoặc CH Play để bắt đầu liên kết.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-body"><p>Truy cập ứng dụng, chọn <strong>Tingee Box</strong> &gt; <strong>Tra cứu thiết bị</strong> (chắc chắn thiết bị đã kết nối Wifi/Sim 4G).</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-body"><p>Nhập SĐT (người dùng), Mã thiết bị (mã S/N ở đáy loa), chọn biểu tượng <strong>LOA</strong> để phát Mã bảo mật.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-body"><p>Chọn <strong>Liên kết ngay</strong> để liên kết tài khoản cho thiết bị.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">5</div>
+            <div class="step-body"><p>Chọn <strong>Liên kết với STK ảo</strong> để liên kết tài khoản cho thiết bị – nhập đầy đủ thông tin tài khoản liên kết, chọn <strong>Liên kết để nhận mã OTP</strong> (hoặc chọn <strong>Quét ngay</strong> nếu có mã QR ảo in sẵn trên thiết bị).</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">6</div>
+            <div class="step-body"><p>Chọn <strong>Lưu mã</strong> để lưu mã QR và sử dụng, hoàn tất kết nối thiết bị.</p></div>
+          </div>
+        </div>
+      </div>
+
+  <div class="page-nav">
+    <a class="prev" href="#ket-noi-sim4g"><span class="dir">Quay lại</span><span class="title">← Kết nối Sim 4G</span></a>
+    <a class="next" href="#lien-ket-miniapp"><span class="dir">Tiếp theo</span><span class="title">Liên kết qua Mini App Zalo →</span></a>
+  </div>
+</section>
+
+<section class="page-section" id="page-lien-ket-miniapp" data-page="lien-ket-miniapp">
+
+      <div class="page-header">
+        <div class="eyebrow">Hướng dẫn kết nối loa</div>
+        <h1>Liên kết loa qua Mini App Zalo</h1>
+        <p class="lead">Hướng dẫn liên kết Loa TingeeBox với tài khoản Agribank thông qua Mini App "Loa Tingee" trên Zalo.</p>
+      </div>
+
+      <div class="prose">
+        <div class="step-image">
+          <img src="assets/lien-ket-qua-mini-app.png" alt="Hướng dẫn liên kết qua Mini App Zalo">
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-body"><p>Tìm kiếm <strong>"Loa Tingee"</strong> tại mục tìm kiếm của Zalo, chọn Mini App <strong>Loa Tingee</strong>.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-body"><p>Truy cập ứng dụng, chọn <strong>Tingee Box</strong> &gt; <strong>Tra cứu thiết bị</strong> (chắc chắn thiết bị đã kết nối Wifi/Sim 4G).</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-body"><p>Nhập SĐT (người dùng), Mã thiết bị (mã S/N ở đáy loa), chọn biểu tượng <strong>LOA</strong> để phát Mã bảo mật.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-body"><p>Chọn <strong>Liên kết ngay</strong> để liên kết tài khoản cho thiết bị.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">5</div>
+            <div class="step-body"><p>Chọn <strong>Liên kết với STK ảo</strong> để liên kết tài khoản cho thiết bị – nhập đầy đủ thông tin tài khoản liên kết, chọn <strong>Liên kết để nhận mã OTP</strong> (hoặc chọn <strong>Quét ngay</strong> nếu có mã QR ảo in sẵn trên thiết bị).</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">6</div>
+            <div class="step-body"><p>Chọn <strong>Lưu mã</strong> để lưu mã QR và sử dụng, hoàn tất kết nối thiết bị.</p></div>
+          </div>
+        </div>
+      </div>
+
+  <div class="page-nav">
+    <a class="prev" href="#lien-ket-app"><span class="dir">Quay lại</span><span class="title">← Liên kết qua App Tingee Merchant</span></a>
+    <a class="next" href="#lien-ket-finone"><span class="dir">Tiếp theo</span><span class="title">Liên kết qua App FinOne →</span></a>
+  </div>
+</section>
+
+<section class="page-section" id="page-lien-ket-finone" data-page="lien-ket-finone">
+
+      <div class="page-header">
+        <div class="eyebrow">Hướng dẫn kết nối loa</div>
+        <h1>Liên kết loa qua App FinOne</h1>
+        <p class="lead">Hướng dẫn kết nối mạng và liên kết Loa TingeeBox trực tiếp trên ứng dụng FinOne.</p>
+      </div>
+
+      <div class="prose">
+        <h2>1. Kết nối mạng cho loa</h2>
+
+        <h3>Kết nối Wifi</h3>
+        <div class="card-grid cols-2">
+          <div class="step-image"><img src="assets/finone-ket-noi-wifi-1.png" alt="Kết nối Wifi cho loa Tingee Box qua FinOne"></div>
+          <div class="step-image"><img src="assets/finone-ket-noi-wifi-2.png" alt="Chọn Wifi và kết nối"></div>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-body"><p>Nhấn giữ <strong>Nút nguồn</strong> để bật nguồn loa.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-body"><p>Giữ nút <strong>Refresh</strong> đến khi loa đọc <strong>"Chế độ chia sẻ mạng lân cận"</strong> (nếu giữ nút Refresh mà loa chưa đọc, nhấn giữ nút <strong>dấu (+)</strong> để chuyển sang chế độ Wifi và thử lại).</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-body"><p>Lấy điện thoại bất kỳ, kết nối Wifi <strong>"Tingee Box"</strong>, sau đó chờ 3–5 giây.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-body"><p>Giao diện kết nối Wifi sẽ tự động hiển thị – chọn <strong>Wifi nhà khách hàng</strong>, điền mật khẩu và kết nối.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">5</div>
+            <div class="step-body"><p>Chờ đến khi loa đọc <strong>"Kết nối máy chủ thành công"</strong> là có thể sử dụng.</p></div>
+          </div>
+        </div>
+
+        <h3>Kết nối Sim 4G (trường hợp không có Wifi)</h3>
+        <div class="step-image">
+          <img src="assets/finone-ket-noi-sim-4g.png" alt="Hướng dẫn kết nối Sim 4G cho loa Tingee Box">
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-body"><p>Nhấn giữ <strong>Nút nguồn</strong> để bật thiết bị.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-body"><p>Cắm <strong>Sim 4G (Nano SIM)</strong> theo chiều được đánh dấu sẵn trên thiết bị.</p></div>
+          </div>
+        </div>
+        <div class="callout">
+          Xem chi tiết tại <a href="#ket-noi-sim4g">Hướng dẫn kết nối Sim 4G</a>.
+        </div>
+
+        <h2>2. Liên kết loa</h2>
+        <div class="card-grid cols-2">
+          <div class="step-image"><img src="assets/finone-lien-ket-loa-1.png" alt="Tại Trang chủ chọn Loa, sau đó chọn Liên kết Loa"></div>
+          <div class="step-image"><img src="assets/finone-lien-ket-loa-2.png" alt="Chọn loại loa và quét mã liên kết"></div>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-body"><p>Tại <strong>Trang chủ</strong> của app FinOne, chọn <strong>Loa</strong>.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-body"><p>Ở màn <strong>Quản lý loa thanh toán</strong>, chọn <strong>Liên kết loa</strong>.</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-body">
+              <p>Chọn <strong>loại loa</strong> cần liên kết:</p>
+              <ul>
+                <li><strong>Loa in sẵn mã QR</strong> – loa có mã QR cố định, dùng mã này cho QR thanh toán của cửa hàng.</li>
+                <li><strong>Loa không có mã QR</strong> – loa không đi kèm mã QR, người dùng sử dụng mã QR thanh toán của cửa hàng.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-body"><p>Ấn vào đáy loa để loa <strong>phát mã</strong>, sau đó <strong>quét mã QR dưới đáy loa</strong> (lưu ý loa cần có kết nối mạng).</p></div>
+          </div>
+          <div class="step">
+            <div class="step-number">5</div>
+            <div class="step-body"><p>Tick chọn <strong>Cửa hàng</strong> cần liên kết, kiểm tra <strong>Mã thiết bị</strong> và <strong>Mã bảo mật</strong> đã điền tự động, chọn <strong>Tài khoản liên kết</strong>, sau đó xác nhận để hoàn tất.</p></div>
+          </div>
+        </div>
+      </div>
+
+  <div class="page-nav">
+    <a class="prev" href="#lien-ket-miniapp"><span class="dir">Quay lại</span><span class="title">← Liên kết qua Mini App Zalo</span></a>
+    <a class="next" href="#faq"><span class="dir">Tiếp theo</span><span class="title">Câu hỏi thường gặp →</span></a>
+  </div>
+</section>
+
+<section class="page-section" id="page-faq" data-page="faq">
+
+      <div class="page-header">
+        <div class="eyebrow">Hỗ trợ</div>
+        <h1>Câu hỏi thường gặp</h1>
+        <p class="lead">Giải đáp các thắc mắc phổ biến về Loa TingeeBox – dành cho đội ngũ kinh doanh và khách hàng Agribank.</p>
+      </div>
+
+      <div class="faq-category">
+        <div class="faq-category-title">Kết nối &amp; liên kết tài khoản</div>
+        <div class="faq-item"><div class="faq-question"><span>Điện thoại của khách hàng không có ở cửa hàng thì loa có đọc thông báo không?</span><span class="faq-icon">+</span></div><div class="faq-answer"><div class="faq-answer-inner">Có. Loa TingeeBox là thiết bị IoT sử dụng kết nối mạng, liên kết trực tiếp với tài khoản Agribank của khách hàng. Miễn loa có kết nối mạng, khi tiền vào tài khoản Agribank loa sẽ thông báo, không quan trọng điện thoại của chủ cửa hàng ở đâu.</div></div></div>
+        <div class="faq-item"><div class="faq-question"><span>Loa có thể liên kết bao nhiêu tài khoản Agribank?</span><span class="faq-icon">+</span></div><div class="faq-answer"><div class="faq-answer-inner">Không giới hạn số lượng tài khoản liên kết trong 1 loa.</div></div></div>
+        <div class="faq-item"><div class="faq-question"><span>Một tài khoản Agribank có thể dùng với nhiều loa không?</span><span class="faq-icon">+</span></div><div class="faq-answer"><div class="faq-answer-inner">Có. Mỗi loa khi liên kết sẽ tạo ra 1 mã quét khác nhau để tách bạch thông báo.</div></div></div>
+        <div class="faq-item"><div class="faq-question"><span>Khách hàng không có Wifi thì làm thế nào?</span><span class="faq-icon">+</span></div><div class="faq-answer"><div class="faq-answer-inner">Loa có 2 chế độ Wifi/4G. Trường hợp khách hàng không có Wifi, hoàn toàn có thể lắp sim 4G vào loa để sử dụng.</div></div></div>
+        <div class="faq-item"><div class="faq-question"><span>Khách tự mua sim lắp vào loa có được không, hay phải mua sim của Tingee?</span><span class="faq-icon">+</span></div><div class="faq-answer"><div class="faq-answer-inner">Khách hàng có thể tự mua sim để lắp vào thiết bị. Ngoài ra, Tingee có hỗ trợ khách hàng mua sim với mức phí 99.000 VNĐ/năm.</div></div></div>
+        <div class="faq-item"><div class="faq-question"><span>Loa mua qua Agribank có liên kết được với ngân hàng khác không?</span><span class="faq-icon">+</span></div><div class="faq-answer"><div class="faq-answer-inner">Không. Loa Tingee mua qua Agribank chỉ liên kết được với tài khoản Agribank.</div></div></div>
+      </div>
+
+      <div class="faq-category">
+        <div class="faq-category-title">Bảo hành &amp; chi phí</div>
+        <div class="faq-item"><div class="faq-question"><span>Loa được bảo hành bao lâu?</span><span class="faq-icon">+</span></div><div class="faq-answer"><div class="faq-answer-inner">Loa được bảo hành 1 năm đối với thiết bị và 6 tháng đối với pin (do lỗi nhà sản xuất). Trường hợp khách hàng gặp lỗi hệ thống trong quá trình sử dụng, Tingee luôn hỗ trợ.</div></div></div>
+        <div class="faq-item"><div class="faq-question"><span>Có mất phí hàng năm không?</span><span class="faq-icon">+</span></div><div class="faq-answer"><div class="faq-answer-inner">Phí duy trì hàng năm từ năm thứ 2 trở đi là 99.000 VNĐ/năm (miễn phí năm đầu tiên). Khách hàng cũng có thể chọn gói dịch vụ 165.000 VNĐ/loa để miễn phí dịch vụ trọn đời.</div></div></div>
+      </div>
+
+      <div class="faq-category">
+        <div class="faq-category-title">Giao dịch &amp; tính năng</div>
+        <div class="faq-item"><div class="faq-question"><span>Có giới hạn số tiền hay hạn mức không?</span><span class="faq-icon">+</span></div><div class="faq-answer"><div class="faq-answer-inner">Không. Bất cứ khoản tiền nào chuyển vào tài khoản Agribank đã liên kết, loa sẽ thông báo, không phân biệt số tiền. Khách hàng có thể giao dịch thoải mái mà không giới hạn hạn mức.</div></div></div>
+        <div class="faq-item"><div class="faq-question"><span>Loa này có nghe được nhạc không?</span><span class="faq-icon">+</span></div><div class="faq-answer"><div class="faq-answer-inner">Không. Loa Tingee là thiết bị thông báo biến động số dư, chỉ sử dụng cho mục đích thông báo giao dịch.</div></div></div>
+      </div>
+
+  <div class="page-nav">
+    <a class="prev" href="#lien-ket-finone"><span class="dir">Quay lại</span><span class="title">← Liên kết qua App FinOne</span></a>
+    <a class="next" href="#lien-he"><span class="dir">Tiếp theo</span><span class="title">Liên hệ hỗ trợ →</span></a>
+  </div>
+</section>
+
+<section class="page-section" id="page-lien-he" data-page="lien-he">
+
+      <div class="page-header">
+        <div class="eyebrow">Hỗ trợ</div>
+        <h1>Liên hệ hỗ trợ</h1>
+        <p class="lead">Các kênh hỗ trợ chính thức của TingeeBox by HENO dành cho đội ngũ kinh doanh và khách hàng Agribank.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="card-icon">☎️</div>
+          <h3>Hotline (24/7)</h3>
+          <p>1900 255 567</p>
+          <a class="btn btn-light" href="tel:1900255567">Gọi ngay</a>
+        </div>
+        <div class="contact-card">
+          <div class="card-icon">💬</div>
+          <h3>Zalo OA (24/7)</h3>
+          <p>Kênh hỗ trợ chính thức qua Zalo Official Account.</p>
+          <a class="btn btn-light" href="https://zalo.me/1839044937471013548" target="_blank" rel="noopener">Mở Zalo OA</a>
+        </div>
+        <div class="contact-card">
+          <div class="card-icon">📰</div>
+          <h3>Fanpage Tingee</h3>
+          <p>Cập nhật tin tức, ưu đãi và hỗ trợ từ Tingee.</p>
+          <a class="btn btn-light" href="https://www.facebook.com/tingee.vn" target="_blank" rel="noopener">facebook.com/tingee.vn</a>
+        </div>
+        <div class="contact-card">
+          <div class="card-icon">📰</div>
+          <h3>Fanpage Finone</h3>
+          <p>Cập nhật tin tức, ưu đãi và hỗ trợ từ Finone by HENO.</p>
+          <a class="btn btn-light" href="https://www.facebook.com/finonebyHENO" target="_blank" rel="noopener">facebook.com/finonebyHENO</a>
+        </div>
+      </div>
+
+      <div class="callout gold" style="margin-top:24px;">
+        <strong>Cần bổ sung:</strong> liên kết cộng đồng hỗ trợ kênh bán – chưa có trong tài liệu gốc, cần điền trước khi gửi cho Agribank.
+      </div>
+
+  <div class="page-nav">
+    <a class="prev" href="#faq"><span class="dir">Quay lại</span><span class="title">← Câu hỏi thường gặp</span></a>
+  </div>
+</section>
+
+    </div>
+  </main>
+</div>
+<script>
+// SaleKit TingeeBox - Agribank x HENO
+// Mobile sidebar toggle + FAQ accordion
+
+document.addEventListener("DOMContentLoaded", function () {
+  // ---- Mobile sidebar toggle ----
+  var sidebar = document.querySelector(".sidebar");
+  var toggle = document.querySelector(".menu-toggle");
+  var overlay = document.querySelector(".overlay");
+
+  function closeSidebar() {
+    if (sidebar) sidebar.classList.remove("open");
+    if (overlay) overlay.classList.remove("show");
+  }
+
+  if (toggle && sidebar) {
+    toggle.addEventListener("click", function () {
+      sidebar.classList.toggle("open");
+      if (overlay) overlay.classList.toggle("show");
+    });
+  }
+
+  if (overlay) {
+    overlay.addEventListener("click", closeSidebar);
+  }
+
+  // ---- FAQ accordion ----
+  document.querySelectorAll(".faq-item").forEach(function (item) {
+    var question = item.querySelector(".faq-question");
+    if (!question) return;
+    question.addEventListener("click", function () {
+      var wasOpen = item.classList.contains("open");
+      // close siblings within the same category for a cleaner accordion feel
+      item.parentElement.querySelectorAll(".faq-item.open").forEach(function (other) {
+        if (other !== item) other.classList.remove("open");
+      });
+      item.classList.toggle("open", !wasOpen);
+    });
+  });
+});
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  var PAGE_IDS = ["index","san-pham","chi-phi","dat-hang","ket-noi-wifi","ket-noi-sim4g","lien-ket-app","lien-ket-miniapp","lien-ket-finone","faq","lien-he"];
+  var PAGE_TITLES = {
+    "index": "Tổng quan – SaleKit TingeeBox | Agribank x HENO",
+    "san-pham": "Giới thiệu sản phẩm – SaleKit TingeeBox",
+    "chi-phi": "Chi phí dịch vụ – SaleKit TingeeBox",
+    "dat-hang": "Đặt hàng & Tra cứu đơn hàng – SaleKit TingeeBox",
+    "ket-noi-wifi": "Kết nối Wifi – SaleKit TingeeBox",
+    "ket-noi-sim4g": "Kết nối Sim 4G – SaleKit TingeeBox",
+    "lien-ket-app": "Liên kết qua App Tingee Merchant – SaleKit TingeeBox",
+    "lien-ket-miniapp": "Liên kết qua Mini App Zalo – SaleKit TingeeBox",
+    "lien-ket-finone": "Liên kết qua App FinOne – SaleKit TingeeBox",
+    "faq": "Câu hỏi thường gặp – SaleKit TingeeBox",
+    "lien-he": "Liên hệ hỗ trợ – SaleKit TingeeBox"
+  };
+
+  function showPage(id) {
+    if (PAGE_IDS.indexOf(id) === -1) id = "index";
+    document.querySelectorAll(".page-section").forEach(function (sec) {
+      sec.classList.toggle("active", sec.getAttribute("data-page") === id);
+    });
+    document.querySelectorAll(".nav-link").forEach(function (link) {
+      link.classList.toggle("active", link.getAttribute("data-page") === id);
+    });
+    if (PAGE_TITLES[id]) document.title = PAGE_TITLES[id];
+    window.scrollTo(0, 0);
+  }
+
+  function getPageFromHash() {
+    var h = window.location.hash.replace("#", "");
+    return h || "index";
+  }
+
+  window.addEventListener("hashchange", function () {
+    showPage(getPageFromHash());
+  });
+
+  document.querySelectorAll(".nav-link").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var sidebar = document.querySelector(".sidebar");
+      var overlay = document.querySelector(".overlay");
+      if (sidebar) sidebar.classList.remove("open");
+      if (overlay) overlay.classList.remove("show");
+    });
+  });
+
+  showPage(getPageFromHash());
+});
+
+</script>
+</body>
+</html>
